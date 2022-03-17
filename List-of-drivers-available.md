@@ -1,2 +1,54 @@
-## Drivers
+# 1. Terminology  
+**Driver:** Driver is a dynamically loaded component (.so file in Linux) of AnyLink IoT agent, which is responsible for communicating with field devices. There&#39;re two types of drivers in AnyLink IoT agent, one is task driver and the other is normal driver. The difference is that one instance of normal driver can only process data for one device, while one instance of task driver can process data for multiple devices.
+
+**Driver version:** Starting from agent version 3.7.21, we introduced a new feature which agent automatically downloads a specific version of driver from the AnyLink cloud if the driver is not present in the AnyLinkIoT box. This feature requires configuration of attribute `version` in the `driver` element. If attribute `version` is not configured, agent will NOT automatically download driver from AnyLink Cloud even if the driver is not present in the box.
+
+# 2. How to Auto Download Driver to the IoT box from AnyLink Cloud  
+  AnyLink box can download a specific version of driver from AnyLink Cloud automatically when it's configured in the ModuleConfig.xml by adding ***version*** attribute of the ***driver*** element as below.  
+Sample Configuration:
+```
+  <driver n="IDrv.Custom:libDSerialFwd" config="127.0.0.1;1000" id="1" version="1.0.0">
+```
+
+# 3. How to Manually Deploy Driver to the IoT box using SSH
+It's always recommended to use auto download driver feature available in the AnyLink IoT box. But in case the driver is not available in the AnyLink Cloud, you can always manually deploy the driver to the IoT box.  
+Here's an example we deploy libDSerialFwd.so.1.0.0 into IoT box manually:
+1. SSH into IoT box
+2. Go to directory /opt/agent
+```bash
+  cd /opt/agent
+``` 
+3. Copy driver file into /opt/agent using SCP tool (i.e. WinSCP, BitVise, etc)
+4. Remove libDSerialFwd.so if the file already exists
+5. Create symbolic link to libDSerialFwd.so.1.0.0
+```
+  ln -s libDSerialFwd.so.1.0.0 libDSerialFwd.so
+```
+6. Reboot IoT box
+7. Send new configuration file to IoT box via AnyLink Cloud RESTAPI : [/remoteAgent/sendAnylinkXML](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#12-send-agent-configuration-file-anylinkxml-or-moduleconfigxml-to-agent)
+
+# 4. Available Drivers
 1. RS232 serial port data forward driver  
+* Driver name: libDSerialFwd  
+* Version: 1.0.0  
+* Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232    
+* Sample configuration:
+```xml
+<model n="{DeviceModel}" id="1">
+  <device n="{DeviceName}" id="1" ip="192.168.1.1" type="rs232">
+    <driver n="IDrv.Custom:libDSerialFwd" config="/dev/ttyUSB0;9600;N;8;1;2000">
+      <commDataItems>
+        <dataItem id="2" n="data" alias="data" freq="10000" config="1" type="s" rw="0" report="1" />
+      </commDataItems>
+    </driver>
+  </device>
+</model>
+```
+Configure string definition for the driver:   
+``` 
+hardware_device;baud_rate;parity;data_size;stop_bits;time_out
+```
+Sample Configure String:  
+```
+config="/dev/ttyUSB0;9600;N;8;1;2000"
+```
