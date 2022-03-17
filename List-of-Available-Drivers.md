@@ -28,7 +28,7 @@ Here's an example we deploy libDSerialFwd.so.1.0.0 into IoT box manually:
 7. Send new configuration file to IoT box via AnyLink Cloud RESTAPI : [/remoteAgent/sendAnylinkXML](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#12-send-agent-configuration-file-anylinkxml-or-moduleconfigxml-to-agent)
 
 # 4. Available Drivers
-1. RS232 serial port data forward driver  
+## 1. RS232 serial port data forwarding driver  
 * Driver name: libDSerialFwd  
 * Version: 1.0.0  
 * File: [libDSerialFwd.so.1.0.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDSerialFwd.so.1.0.0)
