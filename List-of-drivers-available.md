@@ -31,6 +31,7 @@ Here's an example we deploy libDSerialFwd.so.1.0.0 into IoT box manually:
 1. RS232 serial port data forward driver  
 * Driver name: libDSerialFwd  
 * Version: 1.0.0  
+* File: [libDSerialFwd.so.1.0.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDSerialFwd.so.1.0.0)
 * Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232    
 * Sample configuration:
 ```xml
