@@ -32,7 +32,8 @@ Here's an example we deploy libDSerialFwd.so.1.0.0 into IoT box manually:
 * Driver name: libDSerialFwd  
 * Version: 1.0.0  
 * File: [libDSerialFwd.so.1.0.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDSerialFwd.so.1.0.0)
-* Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232    
+* Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232  
+* The driver will forward data to AnyLink Cloud when 1) time_out configured in the driver is reached or 2) it received buffer-full of data (32k bytes).  
 * Sample configuration:
 ```xml
 <model n="{DeviceModel}" id="1">
