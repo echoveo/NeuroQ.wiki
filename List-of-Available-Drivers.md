@@ -56,7 +56,7 @@ config="/dev/ttyUSB0;9600;N;8;1;2000"
 ```
 
 ## 4.2 RS232 serial port command driver  
-* Driver name: libTetraSerialCmd.so.1.0.3  
+* Driver name: libTetraSerialCmd  
 * Version: 1.0.3  
 * File: [libTetraSerialCmd.so.1.0.3](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libTetraSerialCmd.so.1.0.3)
 * Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232  
