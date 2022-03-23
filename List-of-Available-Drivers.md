@@ -28,12 +28,12 @@ Here's an example we deploy libDSerialFwd.so.1.0.0 into IoT box manually:
 7. Send new configuration file to IoT box via AnyLink Cloud RESTAPI : [/remoteAgent/sendAnylinkXML](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#12-send-agent-configuration-file-anylinkxml-or-moduleconfigxml-to-agent)
 
 # 4. Available Drivers
-## 1. RS232 serial port data forwarding driver  
+## 4.1 RS232 serial port data forwarding driver  
 * Driver name: libDSerialFwd  
 * Version: 1.0.0  
 * File: [libDSerialFwd.so.1.0.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDSerialFwd.so.1.0.0)
 * Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232  
-* The driver will forward data to AnyLink Cloud when 1) time_out configured in the driver is reached or 2) it received buffer-full of data (32k bytes).  
+* Driver function: forward data to AnyLink Cloud when 1) time_out configured in the driver is reached or 2) it received buffer-full of data (32k bytes).  
 * Sample configuration:
 ```xml
 <model n="{DeviceModel}" id="1">
@@ -53,4 +53,21 @@ hardware_device;baud_rate;parity;data_size;stop_bits;time_out
 Sample Configure String:  
 ```
 config="/dev/ttyUSB0;9600;N;8;1;2000"
+```
+
+## 4.2 RS232 serial port command driver  
+* Driver name: libTetraSerialCmd.so.1.0.3  
+* Version: 1.0.3  
+* File: [libTetraSerialCmd.so.1.0.3](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libTetraSerialCmd.so.1.0.3)
+* Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232  
+* Driver function: establish serial connection to device RS232 port with specified parameters and send serial command to device from AnyLink Cloud via REST API call ([/control/device](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#5-send-ascii-command-to-rs232))  
+* Sample configuration:
+```xml
+<model n="Http2Serial" id="1">
+  <device n="Http2Serial1" id="1" ip="192.168.1.1" type="RS232">
+    <driver n="IDrv.Custom:libTetraSerialCmd" config="RS232">
+      <commDataItems/>
+    </driver>
+  </device>
+</model>
 ```
