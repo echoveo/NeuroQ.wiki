@@ -4,5 +4,5 @@
 ## [AnyLink Cloud REST API documentation](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md)
 
 ## [List of drivers](https://github.com/anylinkcloud/NeuroQ/wiki/List-of-Available-Drivers)  
-2. [Serial Port Forward Driver](https://github.com/anylinkcloud/NeuroQ/wiki/List-of-Available-Drivers#41-rs232-serial-port-data-forwarding-driver)  
-1. [Serial Port Command Driver](https://github.com/anylinkcloud/NeuroQ/wiki/List-of-Available-Drivers#42-rs232-serial-port-command-driver)  
+1. [Serial Port Forward Driver](https://github.com/anylinkcloud/NeuroQ/wiki/List-of-Available-Drivers#41-rs232-serial-port-data-forwarding-driver)  
+2. [Serial Port Command Driver](https://github.com/anylinkcloud/NeuroQ/wiki/List-of-Available-Drivers#42-rs232-serial-port-command-driver)  
