@@ -71,3 +71,11 @@ config="/dev/ttyUSB0;9600;N;8;1;2000"
   </device>
 </model>
 ```
+* How driver works:
+Serial port communication flow chart:  
+![image](https://user-images.githubusercontent.com/16547874/159818814-7020f8b7-08e2-4b94-b09e-2b06093959cc.png)
+
+Each AnyLink Cloud REST API call ([/control/device](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#5-send-ascii-command-to-rs232)) can contain multiple commands. libTetraSerialCmd driver will sequentially execute each of the command in the call. Driver will establish a new serial connection for each of the command and finish the sequence as in the diagram above. 
+
+**Note** It is extremely important to set the **res_len** parameter in the ([/control/device](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#5-send-ascii-command-to-rs232)) API call so it can contain the full response from the command. Otherwise, the response will be cut off and may spill into the response for the next command. 
+
