@@ -61,7 +61,8 @@ config="/dev/ttyUSB0;9600;N;8;1;2000"
 * File: [libTetraSerialCmd.so.1.0.3](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libTetraSerialCmd.so.1.0.3)
 * Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232  
 * Driver function: establish serial connection to device RS232 port with specified parameters and send serial command to device from AnyLink Cloud via REST API call ([/control/device](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#5-send-ascii-command-to-rs232))  
-* Sample configuration:
+* Sample configuration:  
+“type” attribute for <device> element and “config” attribute for <driver> element are for information only, as long as it’s not empty, it will be fine. I will document this in the driver doc.   
 ```xml
 <model n="Http2Serial" id="1">
   <device n="Http2Serial1" id="1" ip="192.168.1.1" type="RS232">
