@@ -4,7 +4,7 @@
 **Driver version:** Starting from agent version 3.7.21, we introduced a new feature which agent automatically downloads a specific version of driver from the AnyLink cloud if the driver is not present in the AnyLinkIoT box. This feature requires configuration of attribute `version` in the `driver` element. If attribute `version` is not configured, agent will NOT automatically download driver from AnyLink Cloud even if the driver is not present in the box.
 
 # 2. How to Auto Download Driver to the IoT box from AnyLink Cloud  
-  AnyLink box can download a specific version of driver from AnyLink Cloud automatically when it's configured in the ModuleConfig.xml by adding ***version*** attribute of the ***driver*** element as below.  
+  AnyLink Agent can download a specific version of the driver from AnyLink Cloud automatically when it's configured in the ModuleConfig.xml by adding ***version*** attribute of the ***driver*** element as below. AnyLink Agent will use the existing driver in the IoT box if the version attribute is not specified. 
 Sample Configuration:
 ```
   <driver n="IDrv.Custom:libDSerialFwd" config="127.0.0.1;1000" id="1" version="1.0.0">
