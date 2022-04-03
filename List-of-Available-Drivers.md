@@ -62,7 +62,7 @@ config="/dev/ttyUSB0;9600;N;8;1;2000"
 * Hardware interface: USB (via USB to RS232 cable with FTDI chip) or RS232  
 * Driver function: establish serial connection to device RS232 port with specified parameters and send serial command to device from AnyLink Cloud via REST API call ([/control/device](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#5-send-ascii-command-to-rs232))  
 * Sample configuration:  
-“type” attribute for <device> element and “config” attribute for <driver> element are for information only, as long as it’s not empty, it will be fine. I will document this in the driver doc.   
+“type” attribute for <device> element and “config” attribute for <driver> element are for information only, they require non-empty values.   
 ```xml
 <model n="Http2Serial" id="1">
   <device n="Http2Serial1" id="1" ip="192.168.1.1" type="RS232">
@@ -87,3 +87,25 @@ Useful links for serial port communication:
 1. [serial-communication](https://learn.sparkfun.com/tutorials/serial-communication/all)
 2. [Serial Terminal Basics ](https://learn.sparkfun.com/tutorials/terminal-basics/all)
 
+
+## 4.3 GPIO driver  
+* Driver name: libDGPIO 
+* Version: 1.1.0  
+* File: [libDGPIO.so.1.1.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDGPIO.so.1.1.0)
+* Hardware interface: GPIO, resource ID for DI1 is 77, DI2 is 23  
+* Driver function: collect data from GPIO interface   
+* Sample configuration:  
+"type" attribute for <device> element is for information only, it requires a non-empty value.  
+"config" attribute for <dataitem> element is contains the resource ID for the hardware interface. 77 for DI1 and 23 for DI2. **in** means it's for input. 
+```xml
+<model n="gpio">
+  <device n="gpio-001" id="1" ip="192.168.1.1" type="gpio">
+    <driver n="IDrv.Custom:libdGPIO" config="" id="1">
+      <commDataItems>
+      <dataItem id="1" n="DI1" config="77;in" type="b" rw="0" freq="30000" report="2" alias="DI1-77" />
+      <dataItem id="2" n="DI2" config="23;in" type="b" rw="0" freq="30000" report="2" alias="DI2-23" />
+      </commDataItems>
+    </driver>
+  </device>
+</model>
+```
