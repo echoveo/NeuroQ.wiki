@@ -100,7 +100,7 @@ Useful links for serial port communication:
 ```xml
 <model n="gpio">
   <device n="gpio-001" id="1" ip="192.168.1.1" type="gpio">
-    <driver n="IDrv.Custom:libdGPIO" config="" id="1">
+    <driver n="IDrv.Custom:libDGPIO" config="" id="1">
       <commDataItems>
       <dataItem id="1" n="DI1" config="77;in" type="b" rw="0" freq="30000" report="2" alias="DI1-77" />
       <dataItem id="2" n="DI2" config="23;in" type="b" rw="0" freq="30000" report="2" alias="DI2-23" />
