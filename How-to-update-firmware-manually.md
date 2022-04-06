@@ -16,7 +16,7 @@ chmod +x update.py
 ```
 7. update firmware **(don't forget . at the end of the command, otherwise update will fail)**
 ```
-./update .
+./update.py .
 ```
 8. reboot IoT box
 9. Verify update result by logining into IoT box local web UI at 192.168.101.204 and go to page Advanced->Gateway Status. If update is successful, the firmware version should be 3.8.3 as the following:  
