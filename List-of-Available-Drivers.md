@@ -1,13 +1,19 @@
 # 1. Terminology  
-**Driver:** Driver is a dynamically loaded component (.so file in Linux) of AnyLink IoT agent, which is responsible for communicating with field devices. There&#39;re two types of drivers in AnyLink IoT agent, one is task driver and the other is normal driver. The difference is that one instance of normal driver can only process data for one device, while one instance of task driver can process data for multiple devices.
+**Driver:** Driver is a dynamically loaded component (.so file in Linux) of AnyLink IoT agent, which is responsible for communicating with field devices. There&#39;re two types of drivers in AnyLink IoT agent, one is task driver and the other is normal driver. The difference is that one instance of the normal driver can only process data for one device, while one instance of a task driver can process data for multiple devices.
 
-**Driver version:** Starting from agent version 3.7.21, we introduced a new feature which agent automatically downloads a specific version of driver from the AnyLink cloud if the driver is not present in the AnyLinkIoT box. This feature requires configuration of attribute `version` in the `driver` element. If attribute `version` is not configured, agent will NOT automatically download driver from AnyLink Cloud even if the driver is not present in the box.
+**Driver version:** Starting from agent version 3.7.21, we introduced a new feature in which the agent automatically downloads a specific version of driver from the AnyLink cloud if the driver is not present in the AnyLinkIoT box. This feature requires the configuration of attribute `version` in the `driver` element. If attribute `version` is not configured, agent will NOT automatically download the driver from AnyLink Cloud even if the driver is not present in the box.
 
 # 2. How to Auto Download Driver to the IoT box from AnyLink Cloud  
-  AnyLink Agent can download a specific version of the driver from AnyLink Cloud automatically when it's configured in the ModuleConfig.xml by adding ***version*** attribute of the ***driver*** element as below. AnyLink Agent will use the existing driver in the IoT box if the version attribute is not specified. 
-Sample Configuration:
+  AnyLink Agent can download a specific version of the driver from AnyLink Cloud automatically when it's configured in the ModuleConfig.xml by adding ***version*** attribute of the ***driver*** element as below. AnyLink Agent will use the existing driver in the IoT box if the version attribute is not specified. For Task drivers, please specify the driver version in the TaskDriver element.  
+### Sample Configuration for Device driver:
 ```
   <driver n="IDrv.Custom:libDSerialFwd" config="127.0.0.1;1000" id="1" version="1.0.0">
+```
+### Sample Configuration for Task driver:
+```
+<TaskDriver>
+  <driver n="T.IDrv.Task:libTMX200" config="/dev/ttyUSB0;9600;None;8;1;5000" id="1" version="1.0.3">
+</TaskDriver>
 ```
 
 # 3. How to Manually Deploy Driver to the IoT box using SSH
