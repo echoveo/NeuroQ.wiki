@@ -101,8 +101,8 @@ Useful links for serial port communication:
 * Hardware interface: GPIO, resource ID for DI1 is 77, DI2 is 23  
 * Driver function: collect data from GPIO interface   
 * Sample configuration:  
-"type" attribute for <device> element is for information only, it requires a non-empty value.  
-"config" attribute for <dataitem> element is contains the resource ID for the hardware interface. 77 for DI1 and 23 for DI2. **in** means it's for input. 
+"type" attribute for `device` element is for information only, it requires a non-empty value.  
+"config" attribute for `dataitem` element contains the resource ID for the hardware interface. 77 for DI1 and 23 for DI2. **in** means it's for input. 
 ```xml
 <model n="gpio">
   <device n="gpio-001" id="1" ip="192.168.1.1" type="gpio">
@@ -114,4 +114,40 @@ Useful links for serial port communication:
     </driver>
   </device>
 </model>
+```
+
+## 4.3 Modbus driver  
+* Driver name: libDModbus 
+* Version: 1.4.3  
+* File: [libDModbus.so.1.4.3](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDModbus.so.1.4.3)
+* Hardware interface: Ethernet or Serial Port  
+* Driver function: collect data from Modbus slaves via TCP/RTU  
+* Sample configuration:  
+"type" attribute for `device` element is for information only, it requires a non-empty value.  
+
+"config" attribute for `driver` element contains the communication parameter talking to Modbus slave  
+  * Modbus TCP: TCP;IP_Address;Port  i.e. `TCP;192.168.1.101;502`  
+  * Modbus RTU: RTU;serial_port;baud_rate;parity;data_bit;stop_bit   
+i.e. `/dev/ttyO1;9600;None;8;1`   
+
+"config" attribute for `dataItem` element contains the following information:  
+  * station_id;function_code;address;calculation;data_type;read/write    
+    * address: an integer with range 0-65535  
+    * calculation: a decimal used to multiply by the value read from Modbus  
+    * data_type: supported types: BOOLEAN BYTE WORD DWORD FLOAT DOUBLE  
+    * read/write: 1 is read and write; 0 is read only  
+  i.e. `1;3;1;1;WORD;1`  
+
+```xml
+<model n="Modbus" id="1" >
+  <device n="Modbus" id="1" ip="" type="tcp">
+    <driver n="IDrv.Custom:libDModbus" config="tcp;192.168.101.22;502" id="1">
+      <commDataItems>
+        <dataItem id="1" n="d1" alias="" config="1;3;0;1;WORD;0;0 " type="a" rw="0" freq="5000" report="1" />
+        <dataItem id="2" n="d2" alias="" config="1;3;1;1;WORD;0;0 " type="a" rw="0" freq="5000" report="1" />
+      </commDataItems>
+    </driver>
+  </device>
+</model>
+
 ```
