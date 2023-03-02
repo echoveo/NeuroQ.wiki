@@ -33,8 +33,19 @@ Here's an example we deploy libDSerialFwd.so.1.0.0 into IoT box manually:
 6. Reboot IoT box
 7. Send new configuration file to IoT box via AnyLink Cloud RESTAPI : [/remoteAgent/sendAnylinkXML](https://github.com/anylinkcloud/NeuroQ/blob/main/docs/AnylinkCloud%20RestAPI.md#12-send-agent-configuration-file-anylinkxml-or-moduleconfigxml-to-agent)
 
-# 4. Available Drivers
-## 4.1 RS232 serial port data forwarding driver  
+# 4. How to Manually Deploy ModuleConfig.xml to the IoT box using SCP
+1. SCP file ModuleConfig.xml to replace /opt/agent/ModuleConfig.xml
+```bash
+scp ModuleConfig.xml root@192.168.101.204:/opt/agent
+```
+2. SCP file ModuleConfig.xml to replace /opt/sdmwebs/web/conf/config.xml
+```bash
+scp ModuleConfig.xml root@192.168.101.204:/opt/sdmwebs/web/conf/config.xml
+```
+3. Reboot IoT box
+
+# 5. Available Drivers
+## 5.1 RS232 serial port data forwarding driver  
 * Driver name: libDSerialFwd  
 * Version: 1.0.0  
 * File: [libDSerialFwd.so.1.0.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDSerialFwd.so.1.0.0)
@@ -61,7 +72,7 @@ Sample Configure String:
 config="/dev/ttyUSB0;9600;N;8;1;2000"
 ```
 
-## 4.2 RS232 serial port command driver  
+## 5.2 RS232 serial port command driver  
 * Driver name: libTetraSerialCmd  
 * Version: 1.0.3  
 * File: [libTetraSerialCmd.so.1.0.3](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libTetraSerialCmd.so.1.0.3)
@@ -94,7 +105,7 @@ Useful links for serial port communication:
 2. [Serial Terminal Basics ](https://learn.sparkfun.com/tutorials/terminal-basics/all)
 
 
-## 4.3 GPIO driver  
+## 5.3 GPIO driver  
 * Driver name: libDGPIO 
 * Version: 1.1.0  
 * File: [libDGPIO.so.1.1.0](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDGPIO.so.1.1.0)
@@ -116,7 +127,7 @@ Useful links for serial port communication:
 </model>
 ```
 
-## 4.3 Modbus driver  
+## 5.4 Modbus driver  
 * Driver name: libDModbus 
 * Version: 1.4.3  
 * File: [libDModbus.so.1.4.3](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libDModbus.so.1.4.3)
