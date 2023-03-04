@@ -142,12 +142,13 @@ Useful links for serial port communication:
 i.e. `/dev/ttyO1;9600;None;8;1`   
 
 "config" attribute for `dataItem` element contains the following information:  
-  * station_id;function_code;address;calculation;data_type;read/write    
+  * station_id;function_code;address;calculation;data_type;read/write;endianess    
     * address: an integer with range 0-65535  
     * calculation: a decimal used to multiply by the value read from Modbus  
     * data_type: supported types: BOOLEAN BYTE WORD DWORD FLOAT DOUBLE  
     * read/write: 1 is read and write; 0 is read only  
-  i.e. `1;3;1;1;WORD;1`  
+    * endianess: 0 - big endian; 1 - little endian  
+  i.e. `1;3;1;1;WORD;1;0`  
 
 ```xml
 <model n="Modbus" id="1" >
