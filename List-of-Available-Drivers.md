@@ -135,6 +135,7 @@ Useful links for serial port communication:
 * Driver function: collect data from Modbus slaves via TCP/RTU  
 * Sample configuration:  
 "type" attribute for `device` element is for information only, it requires a non-empty value.  
+"ip" attribute for `device` element is the IP address of the Modbus device.  
 
 "config" attribute for `driver` element contains the communication parameter talking to Modbus slave  
   * Modbus TCP: TCP;IP_Address;Port  i.e. `TCP;192.168.1.101;502`  
@@ -152,7 +153,7 @@ i.e. `/dev/ttyO1;9600;None;8;1`
 
 ```xml
 <model n="Modbus" id="1" >
-  <device n="Modbus" id="1" ip="" type="tcp">
+  <device n="Modbus" id="1" ip="192.168.101.22" type="tcp">
     <driver n="IDrv.Custom:libDModbus" config="tcp;192.168.101.22;502" id="1">
       <commDataItems>
         <dataItem id="1" n="d1" alias="" config="1;3;0;1;WORD;0;0 " type="a" rw="0" freq="5000" report="1" />
