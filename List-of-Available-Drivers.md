@@ -164,3 +164,27 @@ i.e. `/dev/ttyO1;9600;None;8;1`
 </model>
 
 ```
+
+## 5.5 ADC driver  
+* Driver name: libdADC 
+* Version: 1.1.1  
+* File: [libdADC.so.1.1.1](https://github.com/anylinkcloud/NeuroQ/blob/main/drivers/libdADC.so.1.1.1)
+* Hardware interface: A1 or A2 Port  
+* Driver function: collect data from current (0-20mA) or voltage (0-5v) input and convert it to a digital value  
+* Sample configuration:  
+"type" attribute for `device` element is for information only, it requires a non-empty value.  
+"ip" attribute for `device` element is the IP address of the Modbus device.  
+
+```xml
+  <model n="ADC" id="2" d="IDrv.Custom:libdADC" config="60" devicedriver="libdADC">
+    <device n="ADC" id="2" ip="192.168.1.1" type="test">
+      <driver n="IDrv.Custom:libdADC" config="" id="5">
+        <commDataItems>  
+        <dataItem id="1" n="adc0" config="/sys/devices/qpnp-vadc-8/mpp4_vadc" type="a" rw="0" freq="30000" report="2" alias="input1" />
+        <dataItem id="2" n="adc1" config="/sys/devices/qpnp-vadc-8/mpp6_vadc" type="a" rw="0" freq="30000" report="2" alias="input2" />
+        </commDataItems>
+      </driver>
+    </device>
+  </model>
+
+```
