@@ -144,6 +144,8 @@ i.e. `/dev/ttyO1;9600;None;8;1`
 
 "config" attribute for `dataItem` element contains the following information:  
   * station_id;function_code;address;calculation;data_type;read/write;endianess    
+    * station_id: station id of the modbus device
+    * function_code: modbus function code
     * address: an integer with range 0-65535  
     * calculation: a decimal used to multiply by the value read from Modbus  
     * data_type: supported types: BOOLEAN BYTE WORD DWORD FLOAT DOUBLE  
