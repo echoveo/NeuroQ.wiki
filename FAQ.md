@@ -31,3 +31,8 @@ Here’s an example:
 ...
 <AnyLink>
 ```
+
+## 3. Full path for agent configuration file
+```
+/system/anylink/agent/ModuleConfig.xml
+```
