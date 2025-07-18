@@ -37,7 +37,7 @@ Here’s an example:
 /system/anylink/agent/ModuleConfig.xml
 ```
 
-## 4. turn on agent debug mode
+## 4. Turn on agent debug mode
 Open configure file /system/anylink/agent/AgentConfig.xml and change the following from 
 ```
 <Debug>100</Debug>
