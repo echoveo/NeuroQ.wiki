@@ -47,3 +47,8 @@ to
 <Debug>400</Debug>
 ```
 and restart the box. 
+
+## 5. What type of battery is used in the box
+```
+CR1220
+```
