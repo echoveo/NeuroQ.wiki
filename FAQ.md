@@ -52,3 +52,8 @@ and restart the box.
 ```
 CR1220
 ```
+
+## 6. Agent log file directorty 
+```
+
+```
