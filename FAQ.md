@@ -55,5 +55,5 @@ CR1220
 
 ## 6. Agent log file directorty 
 ```
-
+It's AeLog-xxx.log in /PageFile directory
 ```
